@@ -1,0 +1,31 @@
+<script lang="ts">
+  import './global.scss';
+  import Layout from '$lib/layout/layout.svelte';
+  import { IndexModel } from '$lib/models/index.svelte';
+  import { dev } from '$app/environment';
+
+  let { data, children } = $props();
+
+  let index = $derived(IndexModel.build(data.index));
+</script>
+
+<svelte:head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
+  {#if !dev}
+    <script
+      defer
+      src="https://umami.app.amateurinmotion.com/script.js"
+      data-website-id="a4d25dea-6a38-418a-b998-3a47f1d83f34"
+    ></script>
+  {/if}
+</svelte:head>
+
+<Layout {index}>
+  {@render children?.()}
+</Layout>
